@@ -171,18 +171,18 @@ namespace QWK {
     public:
         WindowsRegistryKey(HKEY parentHandle, QStringView subKey, REGSAM permissions = KEY_READ,
                            REGSAM access = 0)
-            : QWinRegistryKey(parentHandle, subKey, permissions, access) {
+            : QWinRegistryKey(parentHandle, subKey.toString(), permissions, access) {
         }
 
         inline std::pair<DWORD, bool> dwordValue(QStringView subKey) const;
     };
 
     inline std::pair<DWORD, bool> WindowsRegistryKey::dwordValue(QStringView subKey) const {
-        const auto val = value<DWORD>(subKey);
+        const auto val = value<DWORD>(subKey.toString());
         if (!val) {
             return {0, false};
         }
-        return {val.value(), true};
+        return std::make_pair(val.value(), true);
     }
 #endif
 
